@@ -1,0 +1,5 @@
+controller:
+  service:
+    loadBalancerIP: 20.50.60.70  # YOUR STATIC LB IP
+  admissionWebhooks:
+    enabled: true

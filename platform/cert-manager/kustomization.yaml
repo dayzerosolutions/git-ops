@@ -1,0 +1,3 @@
+resources:
+  - clusterissuer-staging.yaml
+  - clusterissuer-prod.yaml
