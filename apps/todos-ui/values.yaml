@@ -1,10 +1,14 @@
 # apps/todo-ui/values-prod.yaml
 replicaCount: 2
+namespace: dzs
 
 image:
   repository: dzscr.azurecr.io/todos-ui
   tag: "latest"
   pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: acr-pull-secret
 
 service:
   type: ClusterIP

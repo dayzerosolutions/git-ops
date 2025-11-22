@@ -15,7 +15,7 @@ spec:
         - values-dev.yaml
   destination:
     server: 'https://kubernetes.default.svc'
-    namespace: todo-api-dev
+    namespace: dzs
   syncPolicy:
     automated:
       prune: true

@@ -1,9 +1,16 @@
 # apps/todo-api/values-prod.yaml
 fullnameOverride: "todos-api"
+namespace: dzs
+
 image:
   repository: dzscr.azurecr.io/todos-api
   tag: "latest"
   pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: acr-pull-secret   # ensure this secret exists in the target namespace
+
+replicaCount: 2
 
 service:
   type: ClusterIP
@@ -27,4 +34,10 @@ ingress:
         - api.dayzerosolutionsafrica.co.za
       secretName: todos-api-tls
 
-replicaCount: 2
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi

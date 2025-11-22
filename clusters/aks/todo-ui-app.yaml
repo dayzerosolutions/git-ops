@@ -12,10 +12,10 @@ spec:
     helm:
       valueFiles:
         - values.yaml
-        - values-dev.yaml
+        - values-prod.yaml
   destination:
     server: 'https://kubernetes.default.svc'
-    namespace: todo-ui-dev
+    namespace: dzs
   syncPolicy:
     automated:
       prune: true
