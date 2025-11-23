@@ -1,6 +1,6 @@
 # apps/todo-api/values-prod.yaml
 fullnameOverride: "todos-api"
-namespace: dzs
+namespace: argocd
 
 image:
   repository: dzscr.azurecr.io/todos-api
@@ -11,6 +11,11 @@ imagePullSecrets:
   - name: acr-pull-secret   # ensure this secret exists in the target namespace
 
 replicaCount: 2
+
+serviceAccount:
+  create: true          # or false if you don't want a SA created
+  name: "todos-api-sa"              # let Helm generate the name
+  annotations: {}
 
 service:
   type: ClusterIP

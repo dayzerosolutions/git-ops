@@ -6,16 +6,16 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/ben5Kuda/git-ops'
+    repoURL: 'https://github.com/dayzerosolutions/git-ops'
     targetRevision: main
-    path: apps/todo-ui
+    path: apps/todos-ui
     helm:
       valueFiles:
         - values.yaml
         - values-prod.yaml
   destination:
     server: 'https://kubernetes.default.svc'
-    namespace: dzs
+    namespace: argocd
   syncPolicy:
     automated:
       prune: true

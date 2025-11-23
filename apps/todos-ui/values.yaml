@@ -1,6 +1,6 @@
 # apps/todo-ui/values-prod.yaml
 replicaCount: 2
-namespace: dzs
+namespace: argocd
 
 image:
   repository: dzscr.azurecr.io/todos-ui
@@ -14,6 +14,11 @@ service:
   type: ClusterIP
   port: 80
   targetPort: 80
+
+serviceAccount:
+  create: true          # or false if you don't want a SA created
+  name: "todos-ui-sa"              # let Helm generate the name
+  annotations: {}
 
 ingress:
   enabled: true
